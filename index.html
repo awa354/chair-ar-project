@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Chair WebAR</title>
+
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
+
+  <style>
+    html, body {
+      margin: 0; width: 100%; height: 100%; overflow: hidden;
+      background: #000; font-family: Arial, sans-serif;
+    }
+    .hint {
+      position: fixed; z-index: 20; left: 12px; right: 12px; bottom: 18px;
+      padding: 12px; border-radius: 10px; background: rgba(0,0,0,.7);
+      color: #fff; font-size: 14px; line-height: 1.4; text-align: center;
+      pointer-events: none;
+    }
+    a-scene { position: fixed; inset: 0; }
+  </style>
+</head>
+<body>
+  <div class="hint" id="hint">Starting camera… Please allow camera access.</div>
+
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="antialias: true; alpha: true"
+    arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false;"
+    loading-screen="enabled: false"
+  >
+    <a-assets timeout="30000">
+      <a-asset-item id="chairModel" src="./Chair_Model.glb"></a-asset-item>
+    </a-assets>
+
+    <a-marker
+      type="pattern"
+      url="./chair_marker.patt"
+      size="0.18"
+      smooth="true"
+      smoothCount="5"
+      smoothTolerance="0.01"
+      smoothThreshold="2"
+    >
+      <a-entity
+        gltf-model="#chairModel"
+        position="0 0 0"
+        rotation="0 0 0"
+        scale="1 1 1"
+      ></a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script>
+    (function () {
+      const hint = document.getElementById('hint');
+      const scene = document.querySelector('a-scene');
+
+      scene.addEventListener('loaded', function () {
+        hint.textContent = 'Camera starting… Point the camera at the printed chair marker.';
+      });
+
+      scene.addEventListener('camera-init', function () {
+        hint.textContent = 'Camera ready. Point it at the printed chair marker.';
+      });
+
+      scene.addEventListener('camera-error', function (event) {
+        hint.textContent = 'Camera error. Check Chrome camera permission, then reload the page.';
+        console.error('AR camera error:', event);
+      });
+
+      document.querySelector('#chairModel').addEventListener('model-error', function () {
+        hint.textContent = 'Could not load Chair_Model.glb. Check the filename in GitHub.';
+      });
+    })();
+  </script>
+</body>
+</html>
