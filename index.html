@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Chair WebAR</title>
+
+  <!-- A-Frame and AR.js (pattern-marker tracking) -->
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/three.js/build/ar-threex.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
+
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    .hint {
+      position: fixed; z-index: 10; left: 12px; right: 12px; bottom: 16px;
+      padding: 10px 14px; border-radius: 10px; background: rgba(0,0,0,.65);
+      color: #fff; font: 14px/1.4 Arial, sans-serif; text-align: center;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hint">Allow camera access, then point the camera at the printed chair marker.</div>
+
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="antialias: true; alpha: true; precision: medium"
+    arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false;"
+  >
+    <a-assets>
+      <a-asset-item id="chairModel" src="./Chair_Model.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Keep chair_marker.patt beside this index.html file. -->
+    <!-- Print the marker image 18 cm wide; AR marker width is set to 0.18 m. -->
+    <a-marker
+      type="pattern"
+      url="./chair_marker.patt"
+      size="0.18"
+      smooth="true"
+      smoothCount="5"
+      smoothTolerance="0.01"
+      smoothThreshold="2"
+    >
+      <a-entity
+        gltf-model="#chairModel"
+        position="0 0 0"
+        rotation="0 0 0"
+        scale="1 1 1"
+      ></a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+</body>
+</html>
